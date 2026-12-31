@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>에브리타임</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      padding: 20px 10px;
+    }
+    .eta-card {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border: 1px solid #e3e3e3;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0f0f0;
+      margin-bottom: 14px;
+    }
+    .logo { color: #c62917; font-weight: 800; font-size: 16px; }
+    .board { color: #292929; font-weight: 700; font-size: 15px; }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #e8e8e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .meta { display: flex; flex-direction: column; }
+    .writer { font-size: 14px; font-weight: 700; color: #292929; }
+    .time { font-size: 12px; color: #a6a6a6; margin-top: 2px; }
+    .title { font-size: 18px; font-weight: 700; color: #292929; margin-bottom: 8px; }
+    .content { font-size: 15px; color: #444444; line-height: 1.5; margin-bottom: 16px; white-space: pre-wrap; }
+    .stats {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f0f0f0;
+      margin-bottom: 12px;
+    }
+    .likes { color: #c62917; }
+    .cmt-count { color: #0ca5af; }
+    .comments { display: flex; flex-direction: column; gap: 8px; }
+    .comment {
+      background: #f9f9f9;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+    .c-writer { font-size: 12px; font-weight: 700; color: #292929; margin-bottom: 4px; }
+    .c-text { font-size: 14px; color: #444444; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="eta-card">
+    <div class="header">
+      <span class="logo">에브리타임</span>
+      <span class="board" id="board">자유게시판</span>
+    </div>
+    <div class="profile">
+      <div class="avatar">👤</div>
+      <div class="meta">
+        <span class="writer">익명</span>
+        <span class="time" id="time">방금 전</span>
+      </div>
+    </div>
+    <div class="title" id="title">고고학과 과탑 진짜 말 안 섞음?</div>
+    <div class="content" id="content">오늘 도서관에서 봤는데 존잘이긴 한데 기가 엄청 세 보이더라</div>
+    <div class="stats">
+      <span class="likes" id="likes">공감 5</span>
+      <span class="cmt-count" id="cmt-count">댓글 2</span>
+    </div>
+    <div class="comments" id="comments"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('board')) document.getElementById('board').textContent = params.get('board');
+    if (params.get('time')) document.getElementById('time').textContent = params.get('time');
+    if (params.get('title')) document.getElementById('title').textContent = params.get('title');
+    if (params.get('content')) document.getElementById('content').textContent = params.get('content');
+    if (params.get('likes')) document.getElementById('likes').textContent = '공감 ' + params.get('likes');
+
+    const commentList = [
+      params.get('c1'),
+      params.get('c2'),
+      params.get('c3'),
+      params.get('c4')
+    ].filter(Boolean);
+
+    const finalComments = commentList.length > 0 ? commentList : [
+      '인정ㅋㅋ 근데 과제 물어보면 팩폭함',
+      '쓸데없는 관심 끄고 공부나 해라'
+    ];
+
+    document.getElementById('cmt-count').textContent = '댓글 ' + finalComments.length;
+    const container = document.getElementById('comments');
+    finalComments.forEach((text, i) => {
+      const div = document.createElement('div');
+      div.className = 'comment';
+      div.innerHTML = `<div class="c-writer">익명${i + 1}</div><div class="c-text"></div>`;
+      div.querySelector('.c-text').textContent = text;
+      container.appendChild(div);
+    });
+  </script>
+</body>
+</html>
